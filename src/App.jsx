@@ -4,13 +4,25 @@ import AddressInfo from "./AddressInfo";
 
 const App = () => {
   const [entry, setEntry] = useState("")
-  const [address, setAddress] = useState({});
+  const [address, setAddress] = useState(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
 
   const onEntryChange = (value) => {
     setEntry(value)
   }
 
   const handleClick = async () => {
+    if (entry.length !== 8) {
+      setError("CEP must have 8 digits")
+      setAddress(null)
+      return
+    }
+
+    setLoading(true)
+    setError(null)
+    setAddress(null)
+
     try {
       const response = await fetch(`https://viacep.com.br/ws/${entry}/json`)
 
@@ -18,17 +30,26 @@ const App = () => {
 
       const data = await response.json()
 
-      setAddress({...data})
+      if (data.erro) {
+        throw new Error("CEP not found")
+      }
+
+      setAddress(data)
     }
-    catch (error) {
-      console.error("Something went wrong: ", error.message)
+    catch (err) {
+      setError(err.message)
+    }
+    finally {
+      setLoading(false)
     }
   }
 
   return (
     <div>
       <Entry entry={entry} handleClick={handleClick} onEntryChange={onEntryChange}/>
-      <AddressInfo address={address}/>
+      {loading && <p>Loading...</p>}
+      {error && <p>Error: {error}</p>}
+      {address && <AddressInfo address={address} />}
     </div>
   )
 }
