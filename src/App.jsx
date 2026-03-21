@@ -11,9 +11,18 @@ const App = () => {
   }
 
   const handleClick = async () => {
-    const response = await fetch(`https://viacep.com.br/ws/${entry}/json`)
-    const data = await response.json()
-    setAddress({...data})
+    try {
+      const response = await fetch(`https://viacep.com.br/ws/${entry}/json`)
+
+      if (!response.ok) throw new Error(`HTTP error: ${response.status}`)
+
+      const data = await response.json()
+
+      setAddress({...data})
+    }
+    catch (error) {
+      console.error("Something went wrong: ", error.message)
+    }
   }
 
   return (
