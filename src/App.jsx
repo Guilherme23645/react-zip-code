@@ -1,5 +1,6 @@
 import { useState } from "react"
 import Entry from "./Entry"
+import AddressInfo from "./AddressInfo";
 
 const App = () => {
   const [entry, setEntry] = useState("")
