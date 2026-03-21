@@ -1,6 +1,11 @@
-const AddressInfo = () => {
+const AddressInfo = ({address}) => {
   return (
-    <div>AddressInfo</div>
+    <div>
+      Endereço: {address.logradouro}<br/>
+      Bairro: {address.bairro}<br/>
+      Cidade: {address.localidade}<br/>
+      Estado: {address.uf}<br/>
+    </div>
   )
 }
 
