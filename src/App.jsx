@@ -14,7 +14,7 @@ const App = () => {
 
   const handleClick = async () => {
     if (entry.length !== 8) {
-      setError("CEP must have 8 digits")
+      setError("CEP deve ter 8 dígitos")
       setAddress(null)
       return
     }
@@ -47,8 +47,8 @@ const App = () => {
   return (
     <div>
       <Entry entry={entry} handleClick={handleClick} onEntryChange={onEntryChange}/>
-      {loading && <p>Loading...</p>}
-      {error && <p>Error: {error}</p>}
+      {loading && <p>Carregando...</p>}
+      {error && <p>Erro: {error}</p>}
       {address && <AddressInfo address={address} />}
     </div>
   )

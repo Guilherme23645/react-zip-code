@@ -7,7 +7,7 @@ const Entry = ({entry, handleClick, onEntryChange}) => {
   return (
     <form onSubmit={handleSubmit}>
       <input type="text" value={entry} onChange={(e) => onEntryChange(e.target.value)} />
-      <button type="submit">Submit</button>
+      <button type="submit">Enviar</button>
     </form>
   )
 }
